@@ -158,10 +158,10 @@ public class SignupForm extends JFrame {
 
             // Map employee post to role
             String role;
-            if (post.contains("manager")) {
-                role = "manager";
-            } else if (post.contains("admin")) {
-                role = "admin";
+            if (post.contains("principal")) {
+                role = "principal";
+            } else if (post.contains("chief instructor")) {
+                role = "chief instructor";
             } else {
                 role = "employee";
             }

@@ -270,14 +270,14 @@ public class EmployeeInfo {
                 }
 
                 String post = rs.getString("post").toLowerCase();
-                if (post.equals("admin")) {
+                if (post.equals("principal")) {
                     JButton backBtn = new JButton("\uD83D\uDD19 Go Admin Dashboard");
                     southPanel.add(backBtn);
                     backBtn.addActionListener(e -> {
                         new AdminDashboard(empId);
                         frame.dispose();
                     });
-                } else if (post.equals("manager")) {
+                } else if (post.equals("chief instructor")) {
                     JButton backBtn = new JButton("\uD83D\uDD19 Go Manager Dashboard");
                     southPanel.add(backBtn);
                     backBtn.addActionListener(e -> {

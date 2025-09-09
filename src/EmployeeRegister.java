@@ -60,7 +60,8 @@ public class EmployeeRegister extends JFrame implements ActionListener {
         postLabel.setBounds(30, 110, 100, 25);
         card.add(postLabel);
 
-        String[] posts = {"Manager", "Admin", "Accountant", "HR", "Engineer", "Intern"};
+        String[] posts = {"Principal", "Chief Instructor", "Instructor", "Junior Instructor", "Craft  Instructor"};
+        
         postCombo = new JComboBox<>(posts);
         postCombo.setBounds(140, 110, 200, 28);
         card.add(postCombo);
@@ -107,13 +108,13 @@ public class EmployeeRegister extends JFrame implements ActionListener {
             }
         });
 
-        backBtn = new JButton("Back to Login");
+        backBtn = new JButton("Back to Signup");
         backBtn.setBounds(140, 370, 200, 35);
-        backBtn.setBackground(new Color(100, 149, 237));
+        backBtn.setBackground(new Color(255, 153, 255));
         backBtn.setForeground(Color.WHITE);
         backBtn.setFocusPainted(false);
         backBtn.addActionListener(e -> {
-            new LoginForm();
+            new SignupForm();
             dispose();
         });
         card.add(backBtn);
@@ -163,6 +164,13 @@ public class EmployeeRegister extends JFrame implements ActionListener {
                 ps.executeUpdate();
                 JOptionPane.showMessageDialog(this, "🎉 Successfully Registered!");
                 empIdField.setText(generateEmpId());
+
+                nameField.setText("");
+                paField.setText("");
+                caField.setText("");
+                postCombo.setSelectedIndex(0);
+                selectedPhoto = null;
+                choosePhotoBtn.setText("Choose Photo 📷");
 
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this, "❌ Error: " + ex.getMessage());

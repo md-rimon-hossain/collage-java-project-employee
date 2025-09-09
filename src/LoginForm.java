@@ -7,7 +7,7 @@ public class LoginForm extends JFrame {
     JPasswordField passwordField;
     JButton loginBtn, signupBtn;
 
-    public void loginForm() {
+    public LoginForm() {
         setTitle("Employee Login");
         setExtendedState(JFrame.MAXIMIZED_BOTH);
         setUndecorated(false);
@@ -150,10 +150,10 @@ public class LoginForm extends JFrame {
                 JOptionPane.showMessageDialog(this, "✅ Login successful as " + role + "!");
 
                 switch (role.toLowerCase()) {
-                    case "admin":
+                    case "Principal":
                         new AdminDashboard(empid);
                         break;
-                    case "manager":
+                    case "Chief Instructor":
                         new ManagerDashboard(empid);
                         break;
                     default:
